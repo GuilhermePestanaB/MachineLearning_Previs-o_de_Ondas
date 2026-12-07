@@ -1,0 +1,6 @@
+# SHA-256 dos ZIPs originais arquivados privadamente (não distribuídos).
+# O hash corresponde ao arquivo compactado, não somente ao conteúdo científico.
+8f46172293142b9f9244cbb78e0d06900708c20717eb60158ee3e5948cb38f4c  diagnostico_comparativo_simcosta.zip
+37e3f808f27ad029b28707ad21ecab901d6fcaaad17eaac500fba3f629fcd553  reconstrucao_simcosta.zip
+60b79453f4442efd59cca84c7b6fffbd068b676ef1fd26fd72611633c3f056b1  previsao_simcosta-20261207T210417Z-1-001.zip
+590f6cf68582adfcaf02a8825a34599909b1aa7c1c805805b239743547145866  alerta_simcosta_resultados.zip

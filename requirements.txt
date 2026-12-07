@@ -1,0 +1,15 @@
+# Lista preliminar de dependências dos notebooks históricos.
+# Fixar versões testadas e registrar Python/BLAS na auditoria final.
+numpy
+pandas
+scipy
+matplotlib
+requests
+scikit-learn
+pyarrow
+joblib
+threadpoolctl
+ipython
+jupyterlab
+nbformat
+nbconvert
