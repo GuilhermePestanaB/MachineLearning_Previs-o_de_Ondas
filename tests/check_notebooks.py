@@ -13,6 +13,7 @@ expected = {
     "04_Reconstrucao_Lacunas.ipynb": 26,
     "05_Previsao_Ondas_Checkpoints.ipynb": 22,
     "06_Sistema_Alerta_AB_Checkpoints.ipynb": 44,
+    "07_Sensibilidade_Validacao_Temporal.ipynb": 23,
 }
 for name, count in expected.items():
     path = folder / name

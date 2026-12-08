@@ -21,8 +21,9 @@ As versões abaixo preservam o código e o Markdown das etapas desenvolvidas, se
 | 04 | [Reconstrução de lacunas](notebooks/desenvolvimento/04_Reconstrucao_Lacunas.ipynb) |
 | 05 | [Previsão A/B com checkpoints](notebooks/desenvolvimento/05_Previsao_Ondas_Checkpoints.ipynb) |
 | 06 | [Classificação A/B com checkpoints](notebooks/desenvolvimento/06_Sistema_Alerta_AB_Checkpoints.ipynb) |
+| 07 | [Sensibilidade e validação temporal](notebooks/desenvolvimento/07_Sensibilidade_Validacao_Temporal.ipynb) |
 
-A = entradas observadas; B = entradas observadas e reconstruídas cronologicamente. Os alvos usados na avaliação permanecem observados. A execução retrospectiva da classificação foi concluída, mas não sustentou limiares de emissão validados. A análise de sensibilidade (P95 e múltiplos blocos), a auditoria integral e o notebook único ainda estão pendentes.
+A = entradas observadas; B = entradas observadas e reconstruídas cronologicamente. Os alvos usados na avaliação permanecem observados. A execução retrospectiva da classificação foi concluída, mas não sustentou limiares de emissão validados. A análise de sensibilidade (P95 do ajuste e múltiplos blocos) foi executada em 50 rodadas reais com regressão logística. O P95 possibilitou calibração e seleção de limiar em 19 de 25 rodadas; o limiar de 2,5 m não atendeu aos critérios em nenhuma. O desempenho e os falsos alarmes ainda devem ser auditados; não há validação operacional. A auditoria integral e o notebook único permanecem pendentes.
 
 ## Execução provisória
 
@@ -37,8 +38,8 @@ A = entradas observadas; B = entradas observadas e reconstruídas cronologicamen
    jupyter lab
    ```
 2. Consulte [data/README.md](data/README.md) para acesso autorizado aos dados e verificação do snapshot. Os ZIPs não são distribuídos neste repositório.
-3. Execute os notebooks históricos em ordem, com a pasta de trabalho contendo os ZIPs de entrada (normalmente a pasta do notebook no Jupyter, ou /content no Colab). O diagnóstico 02 pode ser dispensado se o snapshot autorizado já estiver disponível. Verifique nomes, hashes e manifestos.
-4. O 04 gera o ZIP de reconstrução; 05 e 06 usam a aquisição e a reconstrução. O 06 treina classificadores próprios, sem precisar dos regressores do 05. Preserve checkpoints locais ou no Drive. No Colab, 05/06 podem solicitar montagem do Drive.
+3. Execute os notebooks históricos 01–07 em ordem, com a pasta de trabalho contendo os ZIPs de entrada (normalmente a pasta do notebook no Jupyter, ou /content no Colab). O diagnóstico 02 pode ser dispensado se o snapshot autorizado já estiver disponível. Verifique nomes, hashes e manifestos.
+4. O 04 gera o ZIP de reconstrução; 05 e 06 usam a aquisição e a reconstrução. O 06 treina classificadores próprios, sem precisar dos regressores do 05. O 07 usa os mesmos ZIPs de entrada e treina classificadores próprios; o ZIP de alerta anterior é opcional. Preserve checkpoints locais ou no Drive. No Colab, 05/06 podem solicitar montagem do Drive.
 5. Execute `python tests/check_notebooks.py` a partir da raiz para verificar estrutura e ausência de outputs. Esse teste não valida os resultados científicos.
 
 O arquivo de dependências é preliminar, não um lockfile de ambiente validado. O teste integral em ambiente limpo, as versões fixadas e a comparação quantitativa com resultados arquivados fazem parte da auditoria.
