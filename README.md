@@ -3,15 +3,35 @@
 **Guilherme Pestana — MADOF/ASTOC 2026, PPG-DOT/UFF**  
 Projeto acadêmico de Métodos de Análise de Dados em Oceanografia, sob orientação didática do professor André L. Belém.
 
-> **Estado:** desenvolvimento, anterior à auditoria final. Os notebooks históricos não constituem ainda a versão consolidada nem um sistema de alerta operacional. Não utilizar para navegação ou decisões de segurança.
+> **Estado: versão consolidada V2, com verificação de reprodução dos resultados arquivados.** Projeto de artigo em preparação; não é alerta operacional nem produto para navegação ou decisões de segurança.
 
-## Objetivo
+## Notebook de referência
 
-Investigar reconstrução de lacunas, previsão direta da altura significativa espectral das ondas (HM0) e classificação probabilística de excedências na boia RJ-4 (SiMCosta/FURG), com variáveis ambientais e observações auxiliares. O estudo principal abrange março de 2024 a fevereiro de 2026, em grade de 30 minutos, com separação cronológica entre treino, validação e teste. Os horizontes são 1, 3, 6, 12 e 24 horas. O limiar experimental de 2,5 m refere-se à boia, não a um aviso oficial de ressaca.
+[**MADOF_ML_Final_Consolidado_V2.ipynb**](notebooks/MADOF_ML_Final_Consolidado_V2.ipynb) — código integral, documentação, testes, reconstrução, previsão, classificação, revisão dos episódios e exportação. Não requer os sete notebooks históricos nem o script externo da revisão.
 
-## Código histórico
+## Objetivo e desenho
 
-As versões abaixo preservam o código e o Markdown das etapas desenvolvidas, sem saídas de execução, dados incorporados ou checkpoints. A etapa 01 é diagnóstica; a 02 é a aquisição comparativa de referência.
+Investigar a reconstrução de lacunas e a previsão direta de HM0 na RJ-4 (SiMCosta/FURG) com entradas observadas (A) ou observadas e reconstruídas cronologicamente (B). A avaliação usa somente alvos observados. Grade de 30 minutos; horizontes 1, 3, 6, 12 e 24 h. Desenvolvimento de março de 2024 a fevereiro de 2026; teste temporal adicional de março a dezembro de 2026. O limiar experimental é 2,5 m, com P95 do ajuste como sensibilidade, não um aviso oficial de ressaca. A revisão V2 trata a censura de episódios por lacunas, sem retreinar classificadores. Não há validação de limiar de alerta.
+
+## Como executar
+
+1. Obtenha acesso autorizado ao snapshot descrito em [data/README.md](data/README.md).
+2. Use Python 3.13.18 e as versões científicas registradas em [requirements.txt](requirements.txt). Crie um ambiente isolado; instale as dependências com `python -m pip install -r requirements.txt`. Abra o notebook no Jupyter ou Colab.
+3. O padrão `MODO='resultados'` verifica os quatro ZIPs existentes. Sem esses arquivos, escolha `MODO='sintetico'` para um teste funcional, ou `MODO='completo'` para reproduzir com o snapshot autorizado.
+4. Para reprodução do zero, use diretório novo, `FORCAR_RETREINO=True` e `EXECUTAR_HOLDOUT=False`. Após conferir os hashes V1 e V2 do desenvolvimento, execute a segunda passagem com `FORCAR_RETREINO=False`, `EXECUTAR_HOLDOUT=True` e os hashes aprovados. Não reutilize hashes de outra reprodução. Veja [instruções detalhadas](docs/reprodutibilidade.md).
+5. `python tests/check_notebooks.py` verifica estrutura e ausência de outputs; não substitui os testes científicos internos.
+
+## Documentação
+
+- [Metodologia](docs/metodologia.md)
+- [Auditoria e revisão V2](docs/auditoria.md)
+- [Relatório e instruções de reprodutibilidade](docs/reprodutibilidade.md)
+- [Hashes de referência](config/checksums_sha256.txt) e [protocolos](config/protocolos.md)
+- [Dados](data/README.md) e [resultados](results/README.md)
+
+## Histórico de desenvolvimento
+
+Os sete notebooks em [notebooks/desenvolvimento/](notebooks/desenvolvimento/) permanecem preservados para rastreabilidade, mas foram superados pelo notebook consolidado. Não usar as conclusões preliminares sobre P95 e limiares como resultados finais.
 
 | Etapa | Notebook |
 |---|---|
@@ -23,36 +43,6 @@ As versões abaixo preservam o código e o Markdown das etapas desenvolvidas, se
 | 06 | [Classificação A/B com checkpoints](notebooks/desenvolvimento/06_Sistema_Alerta_AB_Checkpoints.ipynb) |
 | 07 | [Sensibilidade e validação temporal](notebooks/desenvolvimento/07_Sensibilidade_Validacao_Temporal.ipynb) |
 
-A = entradas observadas; B = entradas observadas e reconstruídas cronologicamente. Os alvos usados na avaliação permanecem observados. A execução retrospectiva da classificação foi concluída, mas não sustentou limiares de emissão validados. A análise de sensibilidade (P95 do ajuste e múltiplos blocos) foi executada em 50 rodadas reais com regressão logística. O P95 possibilitou calibração e seleção de limiar em 19 de 25 rodadas; o limiar de 2,5 m não atendeu aos critérios em nenhuma. O desempenho e os falsos alarmes ainda devem ser auditados; não há validação operacional. A auditoria integral e o notebook único permanecem pendentes.
-
-## Execução provisória
-
-1. Clone este repositório e crie um ambiente Python isolado:
-   ```bash
-   git clone https://github.com/GuilhermePestanaB/MachineLearning_Previs-o_de_Ondas.git
-   cd MachineLearning_Previs-o_de_Ondas
-   python -m venv .venv
-   # Windows PowerShell: .venv\Scripts\Activate.ps1
-   # Linux/macOS: source .venv/bin/activate
-   python -m pip install -r requirements.txt
-   jupyter lab
-   ```
-2. Consulte [data/README.md](data/README.md) para acesso autorizado aos dados e verificação do snapshot. Os ZIPs não são distribuídos neste repositório.
-3. Execute os notebooks históricos 01–07 em ordem, com a pasta de trabalho contendo os ZIPs de entrada (normalmente a pasta do notebook no Jupyter, ou /content no Colab). O diagnóstico 02 pode ser dispensado se o snapshot autorizado já estiver disponível. Verifique nomes, hashes e manifestos.
-4. O 04 gera o ZIP de reconstrução; 05 e 06 usam a aquisição e a reconstrução. O 06 treina classificadores próprios, sem precisar dos regressores do 05. O 07 usa os mesmos ZIPs de entrada e treina classificadores próprios; o ZIP de alerta anterior é opcional. Preserve checkpoints locais ou no Drive. No Colab, 05/06 podem solicitar montagem do Drive.
-5. Execute `python tests/check_notebooks.py` a partir da raiz para verificar estrutura e ausência de outputs. Esse teste não valida os resultados científicos.
-
-O arquivo de dependências é preliminar, não um lockfile de ambiente validado. O teste integral em ambiente limpo, as versões fixadas e a comparação quantitativa com resultados arquivados fazem parte da auditoria.
-
-## Reprodutibilidade e próximos passos
-
-- [Dados e proveniência](data/README.md)
-- [Checksums dos snapshots privados](config/checksums_sha256.txt)
-- [Resultados e regeneração](results/README.md)
-- [Plano de auditoria](docs/auditoria.md)
-
-A versão final terá um único notebook científico auditado, com aquisição ou leitura de snapshot autorizado, métodos, métricas e exportação. Não se deve confundir publicação de código com demonstração de reprodutibilidade completa.
-
 ## Créditos e condições de uso
 
-Fonte dos dados: [SiMCosta/FURG](https://simcosta.furg.br/). Referência didática: [André L. Belém, pythonverse](https://github.com/andrebelem/pythonverse). Não redistribuir dados, derivados ou materiais didáticos sem autorização aplicável. A licença do código próprio será definida pelo autor antes da versão final; a presença pública do código não equivale a licença aberta de redistribuição.
+Fonte: [SiMCosta/FURG](https://simcosta.furg.br/). Referência didática: [André L. Belém, pythonverse](https://github.com/andrebelem/pythonverse). Este repositório publica código sem outputs, dados, modelos ou checkpoints. Confirmar autorização específica antes de redistribuir dados e derivados. Licença do código próprio a definir pelo autor; disponibilidade pública não equivale a licença aberta. A avaliação de 2026 é retrospectiva e a revisão V2 ocorreu após o primeiro exame do holdout; reprodução computacional não implica teste prospectivo independente.

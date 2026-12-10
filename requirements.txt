@@ -1,14 +1,15 @@
-# Lista preliminar de dependências dos notebooks históricos.
-# Fixar versões testadas e registrar Python/BLAS na auditoria final.
-numpy
-pandas
-scipy
-matplotlib
-requests
-scikit-learn
-pyarrow
-joblib
-threadpoolctl
+# Ambiente científico registrado: Python 3.13.18.
+# Versões diretas observadas, não lockfile transitivo de todo o ambiente.
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+scikit-learn==1.6.1
+matplotlib==3.10.0
+joblib==1.6.0
+pyarrow==23.0.1
+threadpoolctl==3.8.0
+requests==2.34.2
+# Ferramentas de interface e verificação: versões não registradas no manifesto.
 ipython
 jupyterlab
 nbformat

@@ -1,19 +1,21 @@
-# Plano de auditoria científica e computacional
+# Auditoria científica e computacional — estado consolidado
 
-**Estado: pendente.** Este documento é um plano, não certificação dos resultados. Os sete notebooks históricos foram preservados sem outputs e não foram recalculados nesta publicação.
+A auditoria independente do projeto motivou o notebook único V1, com correções relativas a causalidade, partições, suporte amostral, comparação A/B, incerteza temporal, rótulos desconhecidos, calibração, decisão, referências e reprodutibilidade. O relatório integral privado não é redistribuído aqui.
 
-- [ ] Validar endpoints, campos, unidades, convenções direcionais, UTC, localização e latência das estações.
-- [ ] Conferir grade, agregação vetorial/circular, QC, flags, cobertura e lacunas. Harmonizar o pré-processamento repetido.
-- [ ] Verificar causalidade das entradas, fronteiras de partições, ajustes de normalização, seleção de modelos e reconstrução cronológica.
-- [ ] Verificar ACF/CCF, sinais, projeção costeira, Fourier, wavelets, máscaras e interpretação.
-- [ ] Auditar reconstrução, seleção de lacunas artificiais, extremos, erro por fonte e preservação dos alvos observados.
-- [ ] Auditar previsão, persistência, suporte comum A/B, origens adicionais, erros extremos e incerteza por blocos.
-- [ ] Auditar classificação: rótulos futuros conhecidos, prevalência, Brier/AP, calibração, limiar, falsos alarmes, censura, início dos eventos e monotonicidade por horizonte.
-- [x] Executar sensibilidade com P95 calculado somente no ajuste e validação temporal em múltiplos blocos (07, 50 rodadas reais).
-- [ ] Auditar a sensibilidade: suporte amostral, referência de altura atual, pooling de blocos com limiares P95 distintos, custo e falsos alarmes; não escolher critérios em função do teste já examinado.
-- [ ] Registrar achados, severidade, evidência, correções, impacto e resultados alterados.
-- [ ] Construir um único notebook reprodutível, com Markdown explicativo, funções únicas, parâmetros centralizados, checkpoints opcionais e modo sintético separado.
-- [ ] Fixar ambiente, seeds e hashes; executar a partir de clone limpo com snapshot autorizado; comparar métricas com tolerâncias explícitas.
-- [ ] Verificar licença do código, permissão de publicação de dados e derivados, créditos e documentação final.
+| Tema | Tratamento no notebook final |
+|---|---|
+| Causalidade e fronteiras | Testes unitários, alvos observados, reconstrução cronológica distinta da retrospectiva |
+| Reconstrução | Lacunas artificiais, referências convencionais, limites de suporte, análise por duração |
+| Previsão | Suporte comum e cobertura separados; contrafactual de entradas com modelos fixos; bootstrap em blocos |
+| Extremos | Rótulos completos/conhecidos, antecipação vs evento em curso, referências, monotonicidade, critérios de suficiência |
+| Validação temporal | Partições cronológicas, P95 do ajuste, sensibilidades F1–F3, congelamento do desenvolvimento |
+| Episódios | V1 agrupava excedências separadas por falhas; V2 distingue separação confirmada de indeterminada e não considera lacunas como calma |
+| Reprodutibilidade | Snapshot e ambientes registrados, testes internos, manifestos SHA-256, comparação de quatro ZIPs históricos e reproduzidos |
 
-O teste retrospectivo não equivale a teste prospectivo independente. O protótipo não é um alerta oficial. Resultados negativos e limitações devem ser preservados. Não retreinar etapas caras desnecessariamente, mas invalidar checkpoints quando houver alteração incompatível no código, dados ou ambiente.
+## Sequência V1 → V2
+
+A regra V1 exigia 24 h consecutivas observadas abaixo do limiar para separar episódios. Após examinar o holdout de 2026, identificou-se que lacunas podiam fundir excedências de meses diferentes. A revisão V2 acrescentou grupos candidatos e censura explícita, conservando a evidência necessária para contar eventos elegíveis. Calibração e decisão foram reavaliadas no desenvolvimento; estimativas brutas foram preservadas. Nenhum dos 50 experimentos de desenvolvimento sustentou calibração ou limiar aprovado. O holdout V2 é retrospectivo pós-correção, não um novo teste cego. Resultados preliminares do notebook 07 foram superados.
+
+## Pendências e limites
+
+A comparação dos arquivos reproduzidos não é revisão por pares nem certificação operacional. A última execução recuperou modelos já congelados no diretório de reprodução; o log final não contém todo o ajuste ocorrido antes da recuperação. Não foi efetuado recálculo independente de todas as métricas diretamente dos Parquet nem inspeção dos binários. Metadados instrumentais/latência e autorização específica de redistribuição ainda precisam ser confirmados. Não publicar dados, modelos, materiais didáticos ou derivados sem permissão aplicável.

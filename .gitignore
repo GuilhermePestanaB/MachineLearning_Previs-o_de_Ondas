@@ -39,3 +39,12 @@ __pycache__/
 *.key
 .DS_Store
 Thumbs.db
+
+# Pipeline consolidado e reproduções privadas
+**/MADOF_ML_Final/
+**/reproducao_independente*/
+**/revisao_v2_*/
+**/fonte_embutida/
+**/congelamento*.json
+**/manifesto_final.json
+**/manifesto_v2.json

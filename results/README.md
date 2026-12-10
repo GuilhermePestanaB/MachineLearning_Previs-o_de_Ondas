@@ -1,7 +1,12 @@
 # Resultados
 
-Os resultados retrospectivos de aquisição, reconstrução, previsão e classificação foram exportados e arquivados privadamente. As séries temporais, gráficos derivados e modelos não são incluídos nesta publicação inicial, enquanto as condições de redistribuição não forem esclarecidas.
+Os resultados V1 e V2 estão arquivados privadamente; não são distribuídos neste repositório enquanto a autorização específica de redistribuição não estiver confirmada.
 
-Para regenerar, executar os notebooks 02–07 com dados autorizados e seguir os manifestos. Preservar o cenário A (observado) e o B (entrada cronologicamente reconstruída), comparar erros sobre suporte comum e cobertura em separado. Nunca avaliar previsões com valores reconstruídos como verdade.
+| Arquivo | Conteúdo de referência |
+|---|---|
+| MADOF_ML_Final_desenvolvimento.zip | Diagnóstico, reconstrução, regressão e classificação V1 |
+| MADOF_ML_Final_holdout.zip | Avaliação temporal adicional V1 |
+| MADOF_ML_Final_v2_desenvolvimento.zip | Classificação, episódios, calibração e decisão revisados |
+| MADOF_ML_Final_v2_holdout.zip | Reavaliação retrospectiva da classificação e episódios V2 |
 
-O sistema de alerta é experimental: a execução inicial não sustentou calibração/limiares de emissão validados. Não interpretar ausência de limiar como ausência de risco. A análise de sensibilidade foi executada e arquivada em ZIP privado; 19/25 rodadas P95 atenderam aos critérios de calibração e limiar, mas falsos alarmes e escassez de eventos limitam as conclusões. A auditoria e o teste de reprodutibilidade estão pendentes. A versão final deverá disponibilizar somente resultados autorizados, com rastreabilidade e tolerâncias numéricas documentadas.
+O notebook consolidado permite regenerar e verificar a cadeia de arquivos. Para leitura final, usar V1 para reconstrução, previsão e contrafactual; V2 para classificação e episódios. Não somar contagens repetidas por horizonte ou cenário. Ausência de limiar validado não significa ausência de risco. Ver [relatório de reprodução](../docs/reprodutibilidade.md).
