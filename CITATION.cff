@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this research code, please cite the frozen computational commit. The manuscript citation will be added after publication."
+title: "Wave forecasting under interrupted coastal observations: consolidated V2 research code"
+type: software
+authors:
+  - family-names: Pestana
+    given-names: Guilherme
+version: "V2"
+commit: "0f0b1d760f442ef8633194de06f87a6389bcd308"
+repository-code: "https://github.com/GuilhermePestanaB/MachineLearning_Previs-o_de_Ondas"
+url: "https://github.com/GuilhermePestanaB/MachineLearning_Previs-o_de_Ondas/tree/0f0b1d760f442ef8633194de06f87a6389bcd308"
